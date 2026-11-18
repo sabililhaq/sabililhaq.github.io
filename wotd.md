@@ -80,6 +80,13 @@ More over, NAT also gives security protection and abstraction, enable more priva
 NAT works by maintaining pairs of port to privateIp, called ip tables. Traffic coming to specific device will be rerouted based on those tables.
 Most common example of NAT is AWS VPC (Virtual Private Cloud). It have public IP as internet facing address, and private IP for the edges. For example, the public IP is 52.x.x.x, all internet traffic to privateIps like 10.x.x.0 and 10.x.x.1 will communicate with internet through the public IP as the NAT IP.
 
+## 18/11/2026 sharding
+Sharding is a database scaling strategy to increase write throughput by spreading the data into multiple individual components, might be a logical or physical differences.
+For example, consider user tables. As request growth, single database might exhausted, so we add DB sharding to two; whether the user Id is odd or even. This way, the load are spreaded into two different nodes.
+Using sharding means more things to manage; the mapping of data to forwarded node need to be addressed well, especially for dynamic sharding. Common solution to this is consistent hashing.
+
+TODO feedback
+
 ## Footnotes
 - This is my personal diary. Not a references.
 - Goals:
