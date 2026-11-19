@@ -88,10 +88,10 @@ Using sharding means more things to manage; the mapping of data to forwarded nod
 TODO feedback
 
 ## 19/11/2026 geohash
-Geohashing is indexing strategy of earth, based on coordinates (longitude, latitude).
-Common example is ride-hailing service where user need to be matched with driver. With geohashing, it enable geolocation based sorting instead of calculating each individual coordinates. Redis geohash is the most common. One of the famous optimized geohashing is Uber h3, where they do a geohash in hexagonal manner, because only separate with block or circle is not distributed well. Then the matching can be done by iterating to connected hexagon, similar with floodfill algorithm.
-
-
+Geohashing is a spatial indexing strategy that partitions earth coordinates (longitude, latitude) into a smaller geographic cells.
+A common use case of geohash is ride-hailing services like Grab, where users need to be matched with nearby drivers. Instead of sorting all the driver around the globe individually based on distance, geohash enable to narrow down potential candidates by searching nearest cells.
+Redis supports geospatial indexing with geohash encoding. Also, another popular implementation is H3 by Uber, where they partitions earth surface to a hexagonal cells, with advanced faster cell lookup called hierarchical indexing, divides region into several quadrants, following quadtree algorithm, where for each of cell having a lot of cells that are related. 
+The matching process can start by searching user current location and then expanding to nearest cell until enough potential drivers are found. This somewhat similar implementation with algorithm called floodfill.
 
 
 ## Footnotes
