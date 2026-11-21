@@ -101,6 +101,15 @@ For example, suppose hashing function F(x). For F(a) equal b, it will have the s
 
 [1] cryptography is practice or study of techniques for securing communication and data against unwanted actors. 
 
+## 21/11/2026 worry driven development
+I like the article by sean[1]. He states that software incident/problem often comes from anxiety/panic rather than lack of technical competences.
+Composure would be a very high-leverage skill for a software engineer, and arguably for anyone.
+But at the end of the day, technical competence still matters. Familiarity with a problem make us more comfortable with an incident. Additionally, having a systematic approach to investigation, mitigation, and communication.
+
+"Stop running around like a headless chicken"
+
+[1] https://www.seangoedecke.com/worry-driven-development/https://www.seangoedecke.com/worry-driven-development/
+
 ## Footnotes
 - This is my personal diary. Not a references.
 - Goals:
