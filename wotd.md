@@ -93,6 +93,13 @@ A common use case of geohash is ride-hailing services like Grab, where users nee
 Redis supports geospatial indexing with geohash encoding. Also, another popular implementation is H3 by Uber, where they partitions earth surface to a hexagonal cells, with advanced faster cell lookup called hierarchical indexing, divides region into several quadrants, following quadtree algorithm, where for each of cell having a lot of cells that are related. 
 The matching process can start by searching user current location and then expanding to nearest cell until enough potential drivers are found. This somewhat similar implementation with algorithm called floodfill.
 
+## 20/11/2026 encryption vs hashing
+Encryption is cryptography [1] strategy by converting raw data to masked data, and is reversible by decryption using a key to encrypt.
+Hashing in the other hand, is a cryptography strategy to convert raw data to masked data, but it only one way, that it cannot be reversed. It provides more secure strategy, since the only way to match is to hash a raw data, and see if it match. Hashing is reproducible.
+
+For example, suppose hashing function F(x). For F(a) equal b, it will have the same result. But we cannot reverse b to know value of a. For encryption, F(a) equal b, then F'(b) should be equal a, with F'(x) as decryption function.
+
+[1] cryptography is practice or study of techniques for securing communication and data against unwanted actors. 
 
 ## Footnotes
 - This is my personal diary. Not a references.
