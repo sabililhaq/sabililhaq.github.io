@@ -110,6 +110,15 @@ But at the end of the day, technical competence still matters. Familiarity with 
 
 [1] https://www.seangoedecke.com/worry-driven-development/https://www.seangoedecke.com/worry-driven-development/
 
+## 22/11/2026 sdk
+Software Development Kit (SDK) is a collection of tools that enable developer to build an application that need to be integrate with an ecosystem.
+It usually contains ready-to-use artifacts, along with written documentations to be refered with. SDK acts as higher level abstraction of certain ecosystem, where usually involves intricated implementation. It simplify the implementation so that developers can join the ecosystem easier.
+For example, consider an SDK for real-time video communication. Implementing those involves intricate technical details, particularly dealing with technologies such as WebRTC, which known more complicated than widely used REST API protocol.
+With an SDK, much of this complex implementation hiden, abstracted to higher level a.k.a simpler so that it become more inclusives towards developer to join an software ecosystem. Essentially lower the barrier to ecosystem adaption.
+Common example is Samsung, with their broad range of devices, they have a lot of ready-to-use SDK so they can get benefit from external developers and vice-versa.
+Often SDK is mistaken as a Framework, but it slightly different. SDK often comes as an artifact, but framework defines a structure.
+
+
 ## Footnotes
 - This is my personal diary. Not a references.
 - Goals:
