@@ -118,6 +118,19 @@ With an SDK, much of this complex implementation hiden, abstracted to higher lev
 Common example is Samsung, with their broad range of devices, they have a lot of ready-to-use SDK so they can get benefit from external developers and vice-versa.
 Often SDK is mistaken as a Framework, but it slightly different. SDK often comes as an artifact, but framework defines a structure.
 
+### good revised by chatgpt
+Software Development Kit (SDK) is a collection of tools that enables developers to build applications for or integrate with a particular software ecosystem.
+
+It usually contains ready-to-use artifacts, along with written documentation explaining how to use them. An SDK acts as a higher-level abstraction of certain software capabilities, which often involve intricate underlying implementations. It simplifies the development process, making it easier for developers to integrate with an ecosystem.
+
+For example, consider an SDK for real-time video communication. Implementing such functionality involves intricate technical details, particularly when dealing with technologies such as WebRTC. This introduces complexities that developers don't typically encounter when integrating with conventional REST APIs.
+
+With an SDK, much of this complexity is hidden behind a higher-level interface, making the implementation simpler and more accessible to developers who want to join the ecosystem.
+
+A common example is Samsung. With its broad range of devices, Samsung provides various ready-to-use SDKs that allow external developers to build applications and integrations for its ecosystem. This creates mutual benefits: external developers gain access to Samsung's ecosystem, while Samsung benefits from a richer ecosystem of third-party applications and services.
+
+SDKs are often mistaken for frameworks, but they serve slightly different purposes. An SDK is a collection of development resources, whereas a framework provides a predefined structure and conventions for building applications. An SDK may also contain a framework.
+
 
 ## Footnotes
 - This is my personal diary. Not a references.
