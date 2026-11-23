@@ -131,7 +131,11 @@ A common example is Samsung. With its broad range of devices, Samsung provides v
 
 SDKs are often mistaken for frameworks, but they serve slightly different purposes. An SDK is a collection of development resources, whereas a framework provides a predefined structure and conventions for building applications. An SDK may also contain a framework.
 
-
+## 23/11/2026 sfu
+An SFU (selective forwarding unit) is a media routing server used for real-time communication. It acts as an intermediary between WebRTC peers. It receives streaming data such as video, audio, and text, then selectively forward it to desired participants. 
+Conventionally, realt-ime communication with webRTC with mesh topology requires a lot computing power and bandwidth. As participants increases, each peer need to sent data to individual peer. SFU solve this by acting as centralized communication provider. It is the standard architecture for multi-party group calls and low-latency live streaming.
+One popular implementation is mediasoup, a C++-based SFU that also provides JavaScript libraries for application integration.
+However, SFUs come with trade-offs. Since media forwarding is handled by centralized infrastructure, the server requires substantial network bandwidth and infrastructure resources, potentially increasing operational costs. Additionally, scaling SFU infrastructure introduces distributed systems challenges, including session orchestration, media routing across instances, load balancing, and fault tolerance.
 ## Footnotes
 - This is my personal diary. Not a references.
 - Goals:
