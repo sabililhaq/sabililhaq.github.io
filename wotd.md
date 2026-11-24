@@ -136,6 +136,16 @@ An SFU (selective forwarding unit) is a media routing server used for real-time 
 Conventionally, realt-ime communication with webRTC with mesh topology requires a lot computing power and bandwidth. As participants increases, each peer need to sent data to individual peer. SFU solve this by acting as centralized communication provider. It is the standard architecture for multi-party group calls and low-latency live streaming.
 One popular implementation is mediasoup, a C++-based SFU that also provides JavaScript libraries for application integration.
 However, SFUs come with trade-offs. Since media forwarding is handled by centralized infrastructure, the server requires substantial network bandwidth and infrastructure resources, potentially increasing operational costs. Additionally, scaling SFU infrastructure introduces distributed systems challenges, including session orchestration, media routing across instances, load balancing, and fault tolerance.
+
+## 24/11/2026 abstraction
+Abstraction is a concept of hiding implementation details while exposing only the essential thing or a functionality to certain consumer. Its primary purpose is to reduce consumer cognitive load by hiding information that isn't relevant at a particular level of interaction.
+For example, suppose a server provides an API that return a detailed user information. Normally, server provides a simple standarized interface for user to use like /v1/user and give a response example. With this, despite the intricate details of how it works, like the detailed background proccess like an auth check and query to database. In this case, client don't need the detail, it only need the user information. Abstraction in this case is the endpoint, known as REST API.
+Another simpler example of abstraction is a car gas. Imagine being a driver. We don't need to know the internal mechanics of an engine to drive a car. The pedals is the interface for driver to make it easier for them.
+However, introducing abstraction is not always a beneficial. In software engineering, the more abstraction layer we introduce, the more indirection layer it added, adding unecessary complexity. Why would we need to wrap/abstract thing that already be a standard, known by many people? It can become counterproductive.
+Another problem called "leaky abstraction", an abstraction that fails to hide its underlying implementation details, forcing consumers to understand those details anyway.
+Ultimately, the goal is not to introduce as many as abstraction layers as possible, but to know whether the abstraction is needed to provide meaningful value.
+
+
 ## Footnotes
 - This is my personal diary. Not a references.
 - Goals:
