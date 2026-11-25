@@ -145,6 +145,16 @@ However, introducing abstraction is not always a beneficial. In software enginee
 Another problem called "leaky abstraction", an abstraction that fails to hide its underlying implementation details, forcing consumers to understand those details anyway.
 Ultimately, the goal is not to introduce as many as abstraction layers as possible, but to know whether the abstraction is needed to provide meaningful value.
 
+## 25/11/2026 quorum
+Quorum is a concept in distributed system, as the minimum number of nodes requires to receive some operation, before considered successful.
+It is commonly used in systems that maintain multiple replicas of the same data.
+Consider a distributed DB with 3 replica, where each replica acts as a read-write node, lets call it A, B, C, with 2 quorum node. Some client updating something in DB A, it will not immidiately persist in the system. A need to propagate the updates to at least 1 node so that it will considered as successful write.
+This helps ensure that subsequent reads can obtain sufficiently consistent data, depending on the replication protocol and read/write quorum configuration.
+
+## backlogs
+- replication lag
+- partitioning
+- jwt
 
 ## Footnotes
 - This is my personal diary. Not a references.
