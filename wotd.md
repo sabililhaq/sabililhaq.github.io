@@ -151,6 +151,16 @@ It is commonly used in systems that maintain multiple replicas of the same data.
 Consider a distributed DB with 3 replica, where each replica acts as a read-write node, lets call it A, B, C, with 2 quorum node. Some client updating something in DB A, it will not immidiately persist in the system. A need to propagate the updates to at least 1 node so that it will considered as successful write.
 This helps ensure that subsequent reads can obtain sufficiently consistent data, depending on the replication protocol and read/write quorum configuration.
 
+## 26/11/2026 rate limiter
+Rate limiter is a software mechanism to limit the number of requests allowed in a certain period of time.
+In software, particularly internet-facing services, excessive requests, whether an intentional or unintentional, are a common occurrence. For example, a client might repeatedly update a same resource, or an attacker, attempting to flooding the service with a request, with intetion to overloads the service so that service degraded or ignores legitimate user (often called denial of service (DoS)).
+A rate limiter acts as a safeguard by controlling resource consumption and helping distribute capacity faily among consumers. It also protect services and their downstream service from being overloaded, potentially preventing cascading failures.
+A rate limiter has two important concepts: the rate-limit key and rate-limit algorith.
+Rate limit key determines which requests share the same limit. For example, rate-limit key can distributed across a range of IP, API key, or custom user id.
+Rate limit algorithm determines how the rate-limit capacity are counted or refreshed. This is important, because we dont want legitimate user have to wait too long, at the same time need to balance not to make a big capacity so that it pointless to have in the first place. Popular algorithm includes Token bucket, fixed window, and sliding window.
+In practice, rate limiters often use in-memory storage for fast access. In distributed systems, shared storage such as Redis often used for battle-tested to make a distributed rate limiter.
+
+
 ## backlogs
 - replication lag
 - partitioning
