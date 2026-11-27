@@ -161,6 +161,14 @@ Rate limit algorithm determines how the rate-limit capacity are counted or refre
 In practice, rate limiters often use in-memory storage for fast access. In distributed systems, shared storage such as Redis often used for battle-tested to make a distributed rate limiter.
 
 
+## 28/11/2026 WAL
+Write ahead log is a database strategy to ensure data durability and recoverability, by creating an immutable log before applying the actual database operation.
+Why not just keep track of snapshot of data, and store it somewhere else?
+	-> you can, but updating snapshot every operation? that will be computationally expensive
+WAL take the simpler solution. Before applying an operation, it will write a log for an intended operation, then commit. So it will be an append only sequences. When data recovery is needed, the database can restore a previous snapshot or backup and replay the relevant log records to reconstruct the expected database state.
+Additionally, WAL can serve as a fundation for database replication. Replicas can consume the log records synchronously from primary database, maintaining an ordered sequences of update.
+A common example is PostgreSQL, which uses WAL internally to support crash recovery, database backups, point-in-time recovery, and physical replication.
+
 ## backlogs
 - replication lag
 - partitioning
