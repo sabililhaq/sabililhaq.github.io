@@ -161,13 +161,22 @@ Rate limit algorithm determines how the rate-limit capacity are counted or refre
 In practice, rate limiters often use in-memory storage for fast access. In distributed systems, shared storage such as Redis often used for battle-tested to make a distributed rate limiter.
 
 
-## 28/11/2026 WAL
+## 27/11/2026 WAL
 Write ahead log is a database strategy to ensure data durability and recoverability, by creating an immutable log before applying the actual database operation.
 Why not just keep track of snapshot of data, and store it somewhere else?
 	-> you can, but updating snapshot every operation? that will be computationally expensive
 WAL take the simpler solution. Before applying an operation, it will write a log for an intended operation, then commit. So it will be an append only sequences. When data recovery is needed, the database can restore a previous snapshot or backup and replay the relevant log records to reconstruct the expected database state.
 Additionally, WAL can serve as a fundation for database replication. Replicas can consume the log records synchronously from primary database, maintaining an ordered sequences of update.
 A common example is PostgreSQL, which uses WAL internally to support crash recovery, database backups, point-in-time recovery, and physical replication.
+
+## 28/11/2026 DB pinning
+Database pinning is a DB routing strategy by creating a key value pair of client and database. This is knownly used for DB migration, when it requires zero downtime upon migration and data consistency are necessary.
+Commonly, DB migration is using a concept called CDC (change data capture). It works by asynchronously propagate changes to replicas. This is good option if there is some window of non-writing. For zero downtime, its not very optimal because once the DB is routed to migration DB, the changes from source might not have been reflected, causing data inconsistency, matters a lot for high consistent system like payments.
+DB pinning conceptually works like a proxy. Before DB client connects, it will ask to a centralized service responsible to route to DB. The service as manager to decide the DB client, based on various factors, e.g. feature flag. Then it will make a long lived key value that can be reused so the same client should expect a consistent DB. The TTL is dynamically adjusted based on the replication lag from a metrics. Source and migration DB will do a bidirectional asynchronous replication.
+This way, DB migration can be done safely with gradually ramp increasing feature flag.
+
+References: https://www.linkedin.com/blog/engineering/infrastructure/the-database-pin-zero-downtime-database-migrations-with-strong-read-after-write-consistency
+
 
 ## backlogs
 - replication lag
