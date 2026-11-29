@@ -178,6 +178,12 @@ This way, DB migration can be done safely with gradually ramp increasing feature
 References: https://www.linkedin.com/blog/engineering/infrastructure/the-database-pin-zero-downtime-database-migrations-with-strong-read-after-write-consistency
 
 
+## 29/11/2026 triage
+Triage is a process of prioritizing task based on urgency, severity, and impact. In software engineering, triage is commonly used to prioritize issue, particularly when dealing with critical bugs, security vulnerability, and production issue.
+Rather than randomly trying everything, triage will is resource and physiological management for engineer. In software, ability to thinking clearly in a difficult situation matters a lot, because even doing nothing might possibly a better solution than running around like a headless chicken, worsening the problem. Triage manage this on a team level, where any issue is handled flawlessly by for example, defining step by step of the issue. E.g. problem statement, root cause analysis, validation, and then solution.
+Triage comes from french word "trier", means sorting. It is used mostly in medical doctor, but it often adopted in software with high severity issue, like security, outage, or any issue possibly causing a cascading failures.
+
+
 ## backlogs
 - replication lag
 - partitioning
