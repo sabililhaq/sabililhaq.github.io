@@ -189,6 +189,10 @@ In software, routing is commonly used to forward a request to appropriate source
 For example, API gateway that responsible to route an endpoint to a service, like '/user' and '/payment' to its corresponding service.
 Routing is closely related to load balancing, but they're slightly different. Load balancing is a routing, but the primary goal is to distribute the load.
 
+## 01/12/2026 coherence
+Coherence refer to how well multiple ideas or elements connect with each other.
+For example, coherence writings. It means a writing that is well-structured and easy to follow. Every sentences are smoothly connected to each other, relevance to each other.
+
 
 ## backlogs
 - replication lag
