@@ -193,6 +193,13 @@ Routing is closely related to load balancing, but they're slightly different. Lo
 Coherence refer to how well multiple ideas or elements connect with each other.
 For example, coherence writings. It means a writing that is well-structured and easy to follow. Every sentences are smoothly connected to each other, relevance to each other.
 
+## 02/12/2026 gentrification
+Gentrification is the effect of sudden modernization of a certain area. Its a form of reaction, in many things, such as economy, cultural, and social that shifting relatively significant from current condition.
+For example, an area of planned important project, like an MRT station, or new country capital which projected to be economically thriving. Those sudden development/modernization will make the area getting more demands, means more expensive, and affecting the locals. 
+Gentrification is not always a good thing. There might be a negative effect, like shifting of consumerism in certain area.
+
+### chatgpt 
+Gentrification is the transformation of a traditionally lower-income neighborhood through investment and the influx of wealthier residents, often resulting in rising property prices and the displacement of existing communities.
 
 ## backlogs
 - replication lag
