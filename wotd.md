@@ -201,6 +201,15 @@ Gentrification is not always a good thing. There might be a negative effect, lik
 ### chatgpt 
 Gentrification is the transformation of a traditionally lower-income neighborhood through investment and the influx of wealthier residents, often resulting in rising property prices and the displacement of existing communities.
 
+## 03/12/2026 cascade
+Cascade is a sequence of interconnected events that triggers or contributes to another, similar to a chain of falling dominoes.
+For example, cascading failure in distributed system, means a failure from upstream and affecting to whole downstream service that depends on the upstream. Those effects dont stop until it reach the lowest downstream. 
+In engineering, there's a lot of interconnecting parts that depends on each other. A failure in one components might propagate to other components, triggering a chain reaction.
+For example, a failure in hardware might cause a database that running in those hardware stopped. Then a service rely on that database might crashed, then other service that using those service also crashed, and so on.
+Common approach to preventing a cascading failures is to introduce mechanisms that limit the propagation of failures, such as circuit breaker.
+When upstream service identified some problem, it will stop there, so it doesnt affecting services relying on them.
+
+
 ## backlogs
 - replication lag
 - partitioning
