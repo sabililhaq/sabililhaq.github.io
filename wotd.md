@@ -209,6 +209,13 @@ For example, a failure in hardware might cause a database that running in those 
 Common approach to preventing a cascading failures is to introduce mechanisms that limit the propagation of failures, such as circuit breaker.
 When upstream service identified some problem, it will stop there, so it doesnt affecting services relying on them.
 
+## 08/12/2026 ci/cd
+ci/cd (continuous integration/continuous delivery) is software engineering term for a process/framework that enables automated deployment for each development cycle.
+It enables seamless delivery of a feature, so that developer do not need to think about the deployment every once in a while, doing chores of such repetitive tasks.
+ci/cd involves a defined workflow, in form of script.
+For example, github actions. In github action, we are able to create a automated deployment based on multiple source. For instance, for every PR creation, or merge to a certain branch, it will trigger a worker to deploy the source code. The deployment itself is predefined as a ci/cd workflow, commonly involves building phase, unpacking, containerization, and testing.
+The goal is to make software integration and delivery more consistent, repeatable, and reliable.
+
 
 ## backlogs
 - replication lag
