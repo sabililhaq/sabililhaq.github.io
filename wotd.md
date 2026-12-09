@@ -216,6 +216,10 @@ ci/cd involves a defined workflow, in form of script.
 For example, github actions. In github action, we are able to create a automated deployment based on multiple source. For instance, for every PR creation, or merge to a certain branch, it will trigger a worker to deploy the source code. The deployment itself is predefined as a ci/cd workflow, commonly involves building phase, unpacking, containerization, and testing.
 The goal is to make software integration and delivery more consistent, repeatable, and reliable.
 
+## 09/12/2026 hot-key issue
+A hot-key issue is one of challenge in distributed systems where a particular key receives disproportionately high traffic, causing an uneven load distribution accross partition.
+For example, suppose a social media service, partitioned the data by whether it is a odd id or even number id. Somehow, there is an most requested user, like celebrity that frequently accessed, located in odd partition. Odd partition will receive a high load for that.
+A common solution to this is by introduce caching, or replicating hot data. 
 
 ## backlogs
 - replication lag
