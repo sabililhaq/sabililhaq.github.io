@@ -1,0 +1,82 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { SITE_SHORT_NAME, SITE_TITLE } from '../../consts';
+import { GO_LINKS } from '../../data/go';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Go | ${SITE_TITLE}`}
+			description={`Link forwarder index for ${SITE_SHORT_NAME}.`}
+		/>
+		<meta name="robots" content="noindex" />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<article>
+				<h1 class="page-title">Go</h1>
+				<p class="intro">Short forwarder links mapped to external targets.</p>
+				<ul class="link-list hover-list">
+					{
+						GO_LINKS.map((link) => (
+							<li>
+								<span class="id">/go/{link.id}</span>
+								<a href={`/go/${link.id}`}>{link.label}</a>
+								{(link.type || link.note) && (
+									<span class="meta">
+										{[link.type, link.note].filter(Boolean).join(' · ')}
+									</span>
+								)}
+							</li>
+						))
+					}
+				</ul>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.intro {
+		color: rgb(var(--gray));
+		font-size: 0.95rem;
+		margin: -0.5rem 0 1.5rem;
+	}
+	.link-list li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.35rem 0.75rem;
+		line-height: 1.55;
+	}
+	.id {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		font-size: 0.85rem;
+		color: rgb(var(--gray));
+		flex-shrink: 0;
+	}
+	.link-list a {
+		font-family: var(--font-serif);
+		font-weight: 600;
+		font-size: 1.05rem;
+		color: var(--accent);
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+		box-shadow: none;
+	}
+	.link-list a:hover,
+	.link-list a:active {
+		color: var(--accent-dark);
+		box-shadow: none;
+	}
+	.meta {
+		color: rgb(var(--gray));
+		font-size: 0.85rem;
+	}
+</style>

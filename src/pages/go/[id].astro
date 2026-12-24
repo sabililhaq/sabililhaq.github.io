@@ -1,0 +1,76 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { SITE_TITLE } from '../../consts';
+import { GO_LINKS, type GoLink } from '../../data/go';
+
+export function getStaticPaths() {
+	return GO_LINKS.map((link) => ({
+		params: { id: link.id },
+		props: { link },
+	}));
+}
+
+type Props = {
+	link: GoLink;
+};
+
+const { link } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`${link.label} | ${SITE_TITLE}`}
+			description={`Redirecting to ${link.label}.`}
+		/>
+		<meta name="robots" content="noindex" />
+		<meta http-equiv="refresh" content={`0; url=${link.url}`} />
+		<script is:inline define:vars={{ target: link.url }}>
+			window.location.replace(target);
+		</script>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<article class="redirect">
+				<h1 class="page-title">Redirecting…</h1>
+				<p>
+					Forwarding <code>/go/{link.id}</code> to{' '}
+					<a href={link.url} rel="noopener noreferrer">{link.label}</a>.
+				</p>
+				<p class="fallback">
+					If nothing happens, <a href={link.url} rel="noopener noreferrer">click here to continue →</a>
+				</p>
+				<p class="back">
+					<a href="/go">← All /go links</a>
+				</p>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.redirect {
+		padding: 1.5rem 0;
+	}
+	.redirect p {
+		color: rgb(var(--gray-dark));
+		line-height: 1.6;
+	}
+	.redirect code {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		font-size: 0.9em;
+		padding: 0.1rem 0.35rem;
+		border-radius: 3px;
+		background: rgb(var(--surface));
+	}
+	.fallback,
+	.back {
+		color: rgb(var(--gray));
+		font-size: 0.95rem;
+	}
+</style>
