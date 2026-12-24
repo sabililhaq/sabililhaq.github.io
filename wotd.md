@@ -221,10 +221,27 @@ A hot-key issue is one of challenge in distributed systems where a particular ke
 For example, suppose a social media service, partitioned the data by whether it is a odd id or even number id. Somehow, there is an most requested user, like celebrity that frequently accessed, located in odd partition. Odd partition will receive a high load for that.
 A common solution to this is by introduce caching, or replicating hot data. 
 
+## 12/12/2026 throughput
+Throughput is the rate of data being able to be processed in a certain amount of time. for example, 100qps, mean 100 query are able to processed per second. Higher throughput is always better, because in a queueing system, more throughput means less queueing data, in other word, lower latency. Generally, throughput  increased when a system can complete a task faster.
+For example, suppose a single worker that is able to process 50 requests per second. It hides behind an API gateway. With a single worker, it means API gateway throughput is 50rps. With horizontal scaling, like for instance scale up the worker to 3, with the traffic are equally distributed, the API throughput will be third of that, which is 150 rps. But, it doesnt just a worker alone, the API gateway as the proxy will need to route those requests at the same rate, otherwise it will become a bottleneck, making the scaling less effective.
+
+## 21/12/2026 backward compatibility
+Backward compatibility is a software practice to ensure software update does not causing a failure to an old or existing feature/functionality. This is a good practice to consider to ensure no downstream/consumer of service are affected by updated features.
+The most common example is Rest API versioning. Suppose we have an existing user endpoint/api, named /v1/users that having an existing service that depends on that API. At some point, there are new requirements that required structural changes of data. For the system to be considered as backward compatibel is when new requirement arise, but it doesnt affecting existing functionality. In this case, we can introduce endpoint named '/v2/users'. The new requirements are reached but v1 is still functioning.
+At the same time, we need to be careful with too many versioning, as it will adds more complexity. In practice, this can be encouraged by a warning to an old system, like an announcement to tell downstream users something like "we are going to migrate the API, please use /v2 by X", with X as deadline for the downstream for API migration.
+
+
+
+
 ## backlogs
 - replication lag
+- read-after-write consistency
+- monotonic reads -> consistent hashing or other similar consistent routing strat
+- version vectors
+- crdt
 - partitioning
 - jwt
+- fan-out
 
 ## Footnotes
 - This is my personal diary. Not a references.
